@@ -30,6 +30,13 @@ public class Catalogo {
     }
 
     public void agregar(MaterialBibliografico m) {
+        if (m == null) {
+            throw new IllegalArgumentException("El material no puede ser nulo");
+        }
+        if (existeCodigo(m.getCodigo(), m.getId())) {
+            throw new IllegalArgumentException(
+                    "Ya existe un material con el código " + m.getCodigo());
+        }
         materiales.add(m);
     }
 
