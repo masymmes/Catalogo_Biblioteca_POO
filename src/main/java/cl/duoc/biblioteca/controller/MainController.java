@@ -18,6 +18,11 @@ import javafx.scene.control.TextField;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 
+/**
+ * Controlador principal de la vista del catálogo (main-view.fxml).
+ * Gestiona los eventos de la interfaz, las validaciones del formulario,
+ * los mensajes al usuario y la comunicación con MaterialRepository.
+ */
 public class MainController {
 
     private MaterialRepository repository;
@@ -158,7 +163,7 @@ public class MainController {
             mostrarError("Seleccione un material de la tabla");
             return;
         }
-        lblConfirmar.setText("¿Seguro que quiere eliminar " + seleccionado.getCodigo() + " - " + seleccionado.getTitulo() + "?");
+        lblConfirmar.setText("¿Está seguro que quiere eliminar " + seleccionado.getCodigo() + " - " + seleccionado.getTitulo() + "?");
         boxConfirmar.setVisible(true);
         boxConfirmar.setManaged(true);
     }
